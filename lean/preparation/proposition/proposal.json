@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Each count assigns one unit to each graph isomorphism class.",
+      "id": "population",
+      "lean_fragment": "abbrev CographCospectrality.Class (n : ℕ) := Quotient (CographCospectrality.isoSetoid n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In a population with a specified matrix, call a class exceptional if its characteristic polynomial is shared by no other class in that population.",
+      "id": "exception",
+      "lean_fragment": "{c // population c ∧ ∀ d, population d → spectrum d = spectrum c → d = c}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For the ordinary Laplacian use \\(L(G)=\\operatorname{diag}(\\deg G)-A(G)\\).",
+      "id": "ordinary",
+      "lean_fragment": "(c.out.val.lapMatrix ℤ).charpoly",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "|B_n|<\\varepsilon |C_n|",
+      "id": "all-cographs",
+      "lean_fragment": "(Nat.card (CographCospectrality.Singleton (n := n) (fun _ => True)\n        CographCospectrality.lapPoly) : ℝ) <\n      ε * Nat.card (CographCospectrality.Class n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "|S_n|<\\varepsilon |K_n|",
+      "id": "connected-ordinary",
+      "lean_fragment": "(Nat.card (CographCospectrality.Singleton (n := n) CographCospectrality.connected\n        CographCospectrality.lapPoly) : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "|T_n|<\\varepsilon |K_n|",
+      "id": "connected-distance",
+      "lean_fragment": "(Nat.card (CographCospectrality.Singleton (n := n) CographCospectrality.connected\n        CographCospectrality.distanceLapPoly) : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every real \\(\\varepsilon>0\\), is there an integer \\(N\\ge2\\) such that, for every \\(n\\ge N\\)",
+      "id": "limit",
+      "lean_fragment": "∀ ε : ℝ, 0 < ε → ∃ N : ℕ, 2 ≤ N ∧ ∀ n ≥ N,",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3e3ce4d82c86e0f1df1e4ebdee413e38bcf4e071",
+  "reading": {
+    "en": {
+      "contribution": "Three exceptional-class proportions are asserted to tend to zero, covering all cographs for the ordinary Laplacian and connected cographs for ordinary and distance Laplacians.",
+      "credit": "Manna, Mandal and Tura pose the question and derive the fixed-order connected spectral equivalence in Corollary 9.2(c). Wang and Huang use ordinary hierarchy enumeration for generalized spectra. The three ordinary/distance bounds are proved at the pinned trureturing commit 5946c2135a8058501e3e5253290a7f766ae1443c in NormalizedCographCotree.result.",
+      "motivation": "Determine the asymptotic frequency with which the ordinary Laplacian spectrum singles out an unlabeled cograph in its population.",
+      "statement": "Do almost all connected cographs have a Laplacian-cospectral cograph mate? At each order \\(n\\), count isomorphism classes of connected \\(n\\)-vertex cographs uniformly. The mate must be a different class of the same order in that population.\n\nWrite \\(C_n\\) for all \\(n\\)-vertex cograph classes and \\(K_n\\) for the connected classes. In a population with a specified matrix, call a class exceptional if its characteristic polynomial is shared by no other class in that population. Let \\(B_n\\) be the exceptional classes in \\(C_n\\) for the ordinary Laplacian \\(L\\). Let \\(S_n\\) and \\(T_n\\) be the exceptional classes in \\(K_n\\) for \\(L\\) and the distance Laplacian \\(D^L\\), respectively. The target includes the all-cograph ordinary Laplacian assertion and both connected assertions. For every real \\(\\varepsilon>0\\), is there an integer \\(N\\ge2\\) such that, for every \\(n\\ge N\\),\n\\[\n|B_n|<\\varepsilon |C_n|,\\qquad\n|S_n|<\\varepsilon |K_n|,\\qquad\n|T_n|<\\varepsilon |K_n|?\n\\]\nEquivalently, each proportion of classes with a mate tends to \\(1\\) as \\(n\\to\\infty\\). Corollary 9.2(c) identifies the two connected cospectrality relations at the same order.",
+      "title": "Laplacian-cospectral mates for almost all cographs (Manna–Mandal–Tura, Problem 14.7)"
+    },
+    "zh": {
+      "contribution": "三个例外类比例均趋于零，涵盖全体余图的普通拉普拉斯，以及连通余图的普通拉普拉斯和距离拉普拉斯。",
+      "credit": "Manna、Mandal 与 Tura 提出原问并在推论 9.2(c) 给出连通余图的两种共谱关系等价。Wang 与 Huang 研究广义谱及层次树计数。固定提交 5946c2135a8058501e3e5253290a7f766ae1443c 中的 trureturing 声明 NormalizedCographCotree.result 证明题面的三个界。",
+      "motivation": "考察普通拉普拉斯谱在同阶无标号余图中唯一确定同构类的渐近频率。",
+      "statement": "几乎所有连通余图都有拉普拉斯共谱的余图伴侣吗？对每个阶数 \\(n\\)，在连通 \\(n\\) 阶余图的同构类上均匀计数。伴侣必须是该总体中同阶且不同的同构类。\n\n记 \\(C_n\\) 为全体 \\(n\\) 阶余图的同构类，\\(K_n\\) 为其中连通的同构类。在给定总体和矩阵后，若一个类的特征多项式在该总体中没有其他类与之相同，就称它为例外类。记 \\(B_n\\) 为 \\(C_n\\) 中关于普通拉普拉斯 \\(L\\) 的例外类，\\(S_n\\) 和 \\(T_n\\) 分别为 \\(K_n\\) 中关于 \\(L\\) 和距离拉普拉斯 \\(D^L\\) 的例外类。目标涵盖全体余图的普通拉普拉斯断言及连通总体的两个断言。对每个实数 \\(\\varepsilon>0\\)，是否存在整数 \\(N\\ge2\\)，使得对所有 \\(n\\ge N\\) 都有\n\\[\n|B_n|<\\varepsilon |C_n|,\\qquad\n|S_n|<\\varepsilon |K_n|,\\qquad\n|T_n|<\\varepsilon |K_n|?\n\\]\n等价地，当 \\(n\\to\\infty\\) 时，三种计数中有伴侣的同构类比例都趋于 \\(1\\)。推论 9.2(c) 给出同阶连通余图的两种共谱关系等价。",
+      "title": "几乎所有余图是否都有拉普拉斯共谱伴侣（Manna–Mandal–Tura，问题 14.7）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-010517-C978-AlmostAllCographsLaplacianCospectralMates",
+  "review_scope": {
+    "boundary_cases": "All bounds concern orders n ≥ N ≥ 2. Orders zero and one are immaterial to the limit. Finite simple graphs on Fin n form a finite set, and complete graphs supply a connected cograph at every n ≥ 2.",
+    "correspondence": {
+      "conclusion": "At every sufficiently large n each singleton-fiber class count is strictly below ε times its own total population cardinality, simultaneously for every positive real ε.",
+      "correspondence": "The subtype of Singleton carries precisely the host population condition and a universal uniqueness condition on its polynomial fiber. Its complement consists exactly of classes having a distinct cospectral cograph mate by classical logic. Dividing by the positive cardinalities converts the inequalities to convergence to zero for the exceptions and to one for mates.",
+      "definitions": "For each n : ℕ, finite simple undirected graphs on Fin n are filtered by absence of an induced pathGraph 4 and quotiented by graph isomorphism. The connected subpopulation is the subtype given by connected. Each class receives equal mass. The frozen target imports Mathlib only. Graph isomorphism preserves Laplacian characteristic polynomials by vertex permutation similarity. For connected graphs it also preserves shortest-path distances and transmissions. Hence selecting Quotient.out gives a representative-independent polynomial.",
+      "hypotheses": "Each graph is P4-free. Both comparisons using distance Laplacian and the connected ordinary Laplacian use connected classes at the same order. The tolerance is any strictly positive real.",
+      "reviewer": "site-review-VzF2GZTHvUuYrQXdRUSJTWAX8PjMTGfsqFXctD-zbPU",
+      "scope": "The source is Manna–Mandal–Tura arXiv:2611.06981v1, p. 23 Open Problem 14.7 first sentence, and p. 18 Corollary 9.2(c) and the closing paragraph of §9. The survey leaves the measure implicit. Uniform counting of isomorphism classes follows Wang–Huang §3, whose ordinary generating function counts unordered hierarchies/cotrees. The connected convention is explicit in §2. The all-cograph ordinary Laplacian clause is explicitly included as an extension. For n ≥ 2 complementation bijects connected and disconnected cographs and preserves L-cospectral equivalence via L(complement)=nI-J-L; L spectra determine connectivity by zero multiplicity. Thus the full and connected ordinary singleton proportions agree, while the connected distance equivalence follows from Corollary 9.2(c). The second sentence of 14.7 asks which individual graphs are characterized by several spectra and is a separate question.",
+      "source_statement": "Open Problem 14.7 first sentence: Do almost all cographs have a Laplacian-cospectral (equivalently, by Corollary 9.2(c), distance Laplacian-cospectral) mate? The frozen bilingual text spells out the unlabeled populations and their three inequalities."
+    },
+    "dependencies": "The frozen target imports Mathlib only. Graph isomorphism preserves Laplacian characteristic polynomials by vertex permutation similarity. For connected graphs it also preserves shortest-path distances and transmissions. Hence selecting Quotient.out gives a representative-independent polynomial.",
+    "domains": "For each n : ℕ, finite simple undirected graphs on Fin n are filtered by absence of an induced pathGraph 4 and quotiented by graph isomorphism. The connected subpopulation is the subtype given by connected. Each class receives equal mass.",
+    "nonvacuity": "C_n and K_n are finite and nonempty for n ≥ 2 (the complete graph lies in both), so Nat.card is their actual cardinality and division by either denominator is valid. ε must be strictly positive independently of n.",
+    "preparer": "site-publication-3e3ce4d82c86e0f1df1e4ebdee413e38bcf4e071",
+    "reviewer": "site-review-VzF2GZTHvUuYrQXdRUSJTWAX8PjMTGfsqFXctD-zbPU",
+    "source_sha256": "af500d75ec195aaed3ac5a2f79037cc5467b91ba793875ec2dad905326fc6171",
+    "target_digest": "8ff09433d605b161cbf832bbf06fed20f8ae754e080f17700caa3e69b73e40d4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Pallabi Manna",
+      "Santanu Mandal",
+      "Fernando C. Tura"
+    ],
+    "locator": "arXiv:2611.06981v1, Open Problem 14.7, first sentence (p. 23), restated in §9 (p. 18) with Corollary 9.2(c).",
+    "path": "README.md",
+    "prior_credit": "Manna, Mandal and Tura prove the connected fixed-order equivalence in Corollary 9.2(c) and pose the asymptotic question. Wang and Huang supply the hierarchy-avoidance method and study generalized spectra. The trureturing contributors prove all three stated asymptotic bounds in result using a seven-vertex Laplacian-cospectral pair, cotree substitution and hierarchy counting. The second sentence of Problem 14.7 poses a separate spectral classification.",
+    "revision": "3e3ce4d82c86e0f1df1e4ebdee413e38bcf4e071",
+    "sha256": "af500d75ec195aaed3ac5a2f79037cc5467b91ba793875ec2dad905326fc6171"
+  },
+  "source_digest": "af500d75ec195aaed3ac5a2f79037cc5467b91ba793875ec2dad905326fc6171",
+  "sources": {
+    "README.md": {
+      "sha256": "af500d75ec195aaed3ac5a2f79037cc5467b91ba793875ec2dad905326fc6171"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen SimpleGraph\n\n/-- Graph isomorphism on graphs with no induced four-vertex path. -/\ndef CographCospectrality.isoSetoid (n : ℕ) :\n    Setoid {G : SimpleGraph (Fin n) // ¬ (pathGraph 4).IsIndContained G} where\n  r G H := Nonempty (G.val ≃g H.val)\n  iseqv := ⟨fun _ => ⟨SimpleGraph.Iso.refl⟩, fun ⟨e⟩ => ⟨e.symm⟩,\n    fun ⟨e⟩ ⟨f⟩ => ⟨e.trans f⟩⟩\n\nabbrev CographCospectrality.Class (n : ℕ) := Quotient (CographCospectrality.isoSetoid n)\n\ndef CographCospectrality.connected {n : ℕ} :\n    CographCospectrality.Class n → Prop :=\n  Quotient.lift (fun G => G.val.Connected) (fun _ _ ⟨e⟩ => propext e.connected_iff)\n\nopen Classical in\n/-- The characteristic polynomial of the ordinary Laplacian, using a representative. -/\nnoncomputable def CographCospectrality.lapPoly {n : ℕ}\n    (c : CographCospectrality.Class n) : Polynomial ℤ :=\n  (c.out.val.lapMatrix ℤ).charpoly\n\n/-- The characteristic polynomial of the distance Laplacian for a connected class. -/\nnoncomputable def CographCospectrality.distanceLapPoly {n : ℕ}\n    (c : CographCospectrality.Class n) : Polynomial ℤ :=\n  let d : Matrix (Fin n) (Fin n) ℤ := Matrix.of fun i j => c.out.val.dist i j\n  (Matrix.diagonal (fun i => ∑ j, d i j) - d).charpoly\n\n/-- Classes whose spectrum determines them within the indicated population. -/\nabbrev CographCospectrality.Singleton {n : ℕ} (population : CographCospectrality.Class n → Prop)\n    (spectrum : CographCospectrality.Class n → Polynomial ℤ) :=\n  {c // population c ∧ ∀ d, population d → spectrum d = spectrum c → d = c}\n\ndef wishpool_target_prop : Prop :=\n  ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, 2 ≤ N ∧ ∀ n ≥ N,\n    (Nat.card (CographCospectrality.Singleton (n := n) (fun _ => True)\n        CographCospectrality.lapPoly) : ℝ) <\n      ε * Nat.card (CographCospectrality.Class n) ∧\n    (Nat.card (CographCospectrality.Singleton (n := n) CographCospectrality.connected\n        CographCospectrality.lapPoly) : ℝ) <\n      ε * Nat.card {c : CographCospectrality.Class n // CographCospectrality.connected c} ∧\n    (Nat.card (CographCospectrality.Singleton (n := n) CographCospectrality.connected\n        CographCospectrality.distanceLapPoly) : ℝ) <\n      ε * Nat.card {c : CographCospectrality.Class n // CographCospectrality.connected c}\n",
+    "state": "preparing",
+    "target_digest": "8ff09433d605b161cbf832bbf06fed20f8ae754e080f17700caa3e69b73e40d4"
+  },
+  "target_id": "proposition"
+}

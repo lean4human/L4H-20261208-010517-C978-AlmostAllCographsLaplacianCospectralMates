@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "All bounds concern orders n ≥ N ≥ 2. Orders zero and one are immaterial to the limit. Finite simple graphs on Fin n form a finite set, and complete graphs supply a connected cograph at every n ≥ 2.",
+      "clause": "population",
+      "conclusion": "Quotienting by Nonempty graph isomorphism counts each unlabeled cograph once.",
+      "definitions": "For each n : ℕ, finite simple undirected graphs on Fin n are filtered by absence of an induced pathGraph 4 and quotiented by graph isomorphism. The connected subpopulation is the subtype given by connected. Each class receives equal mass.",
+      "dependencies": "The graph isomorphism relation is reflexive, symmetric and transitive by Iso.refl, symm and trans.",
+      "hypotheses": "The subtype requires ¬ (pathGraph 4).IsIndContained G, exactly the induced P4-free condition.",
+      "nonvacuity": "C_n and K_n are finite and nonempty for n ≥ 2 (the complete graph lies in both), so Nat.card is their actual cardinality and division by either denominator is valid. ε must be strictly positive independently of n.",
+      "quantifiers": "At every order n separately, the type ranges over all graph isomorphism classes of that order.",
+      "scope_and_credit": "Survey §1.1 defines cographs and describes cotrees. Wang–Huang §3 supplies the unlabeled counting convention, since the survey uses almost all without specifying a measure.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All bounds concern orders n ≥ N ≥ 2. Orders zero and one are immaterial to the limit. Finite simple graphs on Fin n form a finite set, and complete graphs supply a connected cograph at every n ≥ 2.",
+      "clause": "exception",
+      "conclusion": "The exceptional class condition is logically equivalent to having no nonisomorphic cospectral mate within the selected population.",
+      "definitions": "A singleton polynomial fiber is precisely the set of host classes admitting no distinct class in that fiber.",
+      "dependencies": "Classical negation of universal uniqueness yields existence of a distinct class in the same fiber. Quotient equality is graph isomorphism.",
+      "hypotheses": "The population predicate is required for both host and mate; equality of polynomials preserves multiplicities.",
+      "nonvacuity": "C_n and K_n are finite and nonempty for n ≥ 2 (the complete graph lies in both), so Nat.card is their actual cardinality and division by either denominator is valid. ε must be strictly positive independently of n.",
+      "quantifiers": "For every class c in the population, every same-order class d in the same population is tested.",
+      "scope_and_credit": "The first sentence of Problem 14.7 asks for mates, and §4.4 defines Laplacian cospectrality using nonisomorphism.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All bounds concern orders n ≥ N ≥ 2. Orders zero and one are immaterial to the limit. Finite simple graphs on Fin n form a finite set, and complete graphs supply a connected cograph at every n ≥ 2.",
+      "clause": "ordinary",
+      "conclusion": "Equality of integral characteristic polynomials is equality of eigenvalue multisets for real symmetric Laplacians.",
+      "definitions": "Mathlib lapMatrix over the integers is the diagonal degree matrix minus the adjacency matrix.",
+      "dependencies": "Isomorphic graphs yield permutation-similar matrices and hence equal polynomials. Integer coefficients suffice for these matrices.",
+      "hypotheses": "The graph representative is finite, simple, and P4-free by its subtype.",
+      "nonvacuity": "C_n and K_n are finite and nonempty for n ≥ 2 (the complete graph lies in both), so Nat.card is their actual cardinality and division by either denominator is valid. ε must be strictly positive independently of n.",
+      "quantifiers": "This polynomial is evaluated for every class at each order, with no connectivity assumption for the all-cograph population.",
+      "scope_and_credit": "The ordinary Laplacian is defined in survey §2; the distinct-class convention agrees with §4.4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All bounds concern orders n ≥ N ≥ 2. Orders zero and one are immaterial to the limit. Finite simple graphs on Fin n form a finite set, and complete graphs supply a connected cograph at every n ≥ 2.",
+      "clause": "all-cographs",
+      "conclusion": "Strict inequality is exactly the eventual bound saying the proportion of exceptional full-population classes tends to zero.",
+      "definitions": "B_n counts singleton ordinary-L fibers among all unlabeled cographs and C_n is the full quotient population.",
+      "dependencies": "The all-cograph population is finite and contains the connected complete graph. Complementation exchanges connected and disconnected cographs of order at least two and preserves L spectral equivalences.",
+      "hypotheses": "All graph classes of order n are included because the population predicate is constantly True.",
+      "nonvacuity": "C_n and K_n are finite and nonempty for n ≥ 2 (the complete graph lies in both), so Nat.card is their actual cardinality and division by either denominator is valid. ε must be strictly positive independently of n.",
+      "quantifiers": "Every positive real ε has an eventual threshold working at every n ≥ N.",
+      "scope_and_credit": "The frozen text explicitly extends the connected default of §2 to the full ordinary Laplacian population. This also matches the pinned upstream result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All bounds concern orders n ≥ N ≥ 2. Orders zero and one are immaterial to the limit. Finite simple graphs on Fin n form a finite set, and complete graphs supply a connected cograph at every n ≥ 2.",
+      "clause": "connected-ordinary",
+      "conclusion": "The ordinary-L singleton proportion among connected classes tends to zero.",
+      "definitions": "K_n is the subtype of connected classes, and S_n is its singleton ordinary Laplacian-fiber subtype.",
+      "dependencies": "Connectivity descends to quotient classes by Iso.connected_iff. Zero multiplicity of L also determines the component count.",
+      "hypotheses": "Both host and mate must be connected, P4-free, simple graphs of the same order.",
+      "nonvacuity": "C_n and K_n are finite and nonempty for n ≥ 2 (the complete graph lies in both), so Nat.card is their actual cardinality and division by either denominator is valid. ε must be strictly positive independently of n.",
+      "quantifiers": "The ordinary connected assertion uses the same positive ε and eventual threshold as the other two assertions.",
+      "scope_and_credit": "This is the direct connected reading under the survey's §2 convention and its first question in Open Problem 14.7.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All bounds concern orders n ≥ N ≥ 2. Orders zero and one are immaterial to the limit. Finite simple graphs on Fin n form a finite set, and complete graphs supply a connected cograph at every n ≥ 2.",
+      "clause": "connected-distance",
+      "conclusion": "The proportion of singleton distance-L fibers tends to zero in the same connected population.",
+      "definitions": "The frozen def uses native shortest-path dist on Fin n, forms the integer distance matrix d and the row-sum diagonal minus d.",
+      "dependencies": "For connected cographs of order n ≥ 2, diameter ≤ 2 gives DL=2nI−2J−L. Reflection on the orthogonal complement of constants gives precisely the fixed-order equivalence in Corollary 9.2(c).",
+      "hypotheses": "The singleton predicate restricts both c and d to connected classes, ensuring distances are finite and giving the precise population in Corollary 9.2(c).",
+      "nonvacuity": "C_n and K_n are finite and nonempty for n ≥ 2 (the complete graph lies in both), so Nat.card is their actual cardinality and division by either denominator is valid. ε must be strictly positive independently of n.",
+      "quantifiers": "The distance assertion quantifies every positive real ε and every n beyond the common threshold.",
+      "scope_and_credit": "Corollary 9.2(c), survey p. 18, identifies the two connected spectral relations. The frozen target explicitly contains the distance assertion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All bounds concern orders n ≥ N ≥ 2. Orders zero and one are immaterial to the limit. Finite simple graphs on Fin n form a finite set, and complete graphs supply a connected cograph at every n ≥ 2.",
+      "clause": "limit",
+      "conclusion": "Nonnegative exceptional proportions are eventually less than every positive ε, equivalently mate proportions converge to one.",
+      "definitions": "The three denominators are the natural cardinalities of their relevant populations cast to real numbers in the inequalities.",
+      "dependencies": "Dividing by the positive finite cardinalities is legitimate at n ≥ 2. For finitely many convergence statements one can take the maximum of their thresholds.",
+      "hypotheses": "The same N depends only on ε and works simultaneously for all three bounds and every later order.",
+      "nonvacuity": "C_n and K_n are finite and nonempty for n ≥ 2 (the complete graph lies in both), so Nat.card is their actual cardinality and division by either denominator is valid. ε must be strictly positive independently of n.",
+      "quantifiers": "The quantifier order is ∀ positive ε, ∃ N ≥ 2, ∀ n ≥ N, followed by the conjunction of all three strict inequalities.",
+      "scope_and_credit": "This explicit formulation faithfully resolves almost all in the first sentence and leaves the second sentence's individual classification outside the registered scope.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "901fb6d314ebddfcf7b52abedcaf68ad42fe4b066c6eb7ad45015affb79c224f",
+  "repository": "lean4human/L4H-20261208-010517-C978-AlmostAllCographsLaplacianCospectralMates",
+  "reviewer_operation": "site-review-VzF2GZTHvUuYrQXdRUSJTWAX8PjMTGfsqFXctD-zbPU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The source is Manna–Mandal–Tura arXiv:2611.06981v1, p. 23 Open Problem 14.7 first sentence, and p. 18 Corollary 9.2(c) and the closing paragraph of §9. The survey leaves the measure implicit. Uniform counting of isomorphism classes follows Wang–Huang §3, whose ordinary generating function counts unordered hierarchies/cotrees. The connected convention is explicit in §2. The all-cograph ordinary Laplacian clause is explicitly included as an extension. For n ≥ 2 complementation bijects connected and disconnected cographs and preserves L-cospectral equivalence via L(complement)=nI-J-L; L spectra determine connectivity by zero multiplicity. Thus the full and connected ordinary singleton proportions agree, while the connected distance equivalence follows from Corollary 9.2(c). The second sentence of 14.7 asks which individual graphs are characterized by several spectra and is a separate question. The literal source and both translations in the registered preparing entry have been compared to the frozen Target.lean bytes and the PDF. The target does not rely on the later proof or restrict the question to a finite witness.",
+  "source_digest": "af500d75ec195aaed3ac5a2f79037cc5467b91ba793875ec2dad905326fc6171",
+  "target_id": "proposition"
+}
