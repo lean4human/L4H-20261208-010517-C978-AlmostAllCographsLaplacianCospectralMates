@@ -24,6 +24,30 @@
           "value": "这一极限刻画拉普拉斯谱在同阶余图中唯一确定同构类的频率。连通情形也刻画距离拉普拉斯谱区分同阶连通余图的能力。"
         }
       },
+      "review": {
+        "boundary_cases": "All bounds concern orders n ≥ N ≥ 2. Orders zero and one are immaterial to the limit. Finite simple graphs on Fin n form a finite set, and complete graphs supply a connected cograph at every n ≥ 2.",
+        "correspondence": {
+          "conclusion": "At every sufficiently large n each singleton-fiber class count is strictly below ε times its own total population cardinality, simultaneously for every positive real ε.",
+          "correspondence": "The subtype of Singleton carries precisely the host population condition and a universal uniqueness condition on its polynomial fiber. Its complement consists exactly of classes having a distinct cospectral cograph mate by classical logic. Dividing by the positive cardinalities converts the inequalities to convergence to zero for the exceptions and to one for mates.",
+          "definitions": "For each n : ℕ, finite simple undirected graphs on Fin n are filtered by absence of an induced pathGraph 4 and quotiented by graph isomorphism. The connected subpopulation is the subtype given by connected. Each class receives equal mass. The frozen target imports Mathlib only. Graph isomorphism preserves Laplacian characteristic polynomials by vertex permutation similarity. For connected graphs it also preserves shortest-path distances and transmissions. Hence selecting Quotient.out gives a representative-independent polynomial.",
+          "hypotheses": "Each graph is P4-free. Both comparisons using distance Laplacian and the connected ordinary Laplacian use connected classes at the same order. The tolerance is any strictly positive real.",
+          "reviewer": "site-review-VzF2GZTHvUuYrQXdRUSJTWAX8PjMTGfsqFXctD-zbPU",
+          "scope": "The source is Manna–Mandal–Tura arXiv:2611.06981v1, p. 23 Open Problem 14.7 first sentence, and p. 18 Corollary 9.2(c) and the closing paragraph of §9. The survey leaves the measure implicit. Uniform counting of isomorphism classes follows Wang–Huang §3, whose ordinary generating function counts unordered hierarchies/cotrees. The connected convention is explicit in §2. The all-cograph ordinary Laplacian clause is explicitly included as an extension. For n ≥ 2 complementation bijects connected and disconnected cographs and preserves L-cospectral equivalence via L(complement)=nI-J-L; L spectra determine connectivity by zero multiplicity. Thus the full and connected ordinary singleton proportions agree, while the connected distance equivalence follows from Corollary 9.2(c). The second sentence of 14.7 asks which individual graphs are characterized by several spectra and is a separate question.",
+          "source_statement": "Open Problem 14.7 first sentence: Do almost all cographs have a Laplacian-cospectral (equivalently, by Corollary 9.2(c), distance Laplacian-cospectral) mate? The frozen bilingual text spells out the unlabeled populations and their three inequalities."
+        },
+        "dependencies": "The frozen target imports Mathlib only. Graph isomorphism preserves Laplacian characteristic polynomials by vertex permutation similarity. For connected graphs it also preserves shortest-path distances and transmissions. Hence selecting Quotient.out gives a representative-independent polynomial.",
+        "domains": "For each n : ℕ, finite simple undirected graphs on Fin n are filtered by absence of an induced pathGraph 4 and quotiented by graph isomorphism. The connected subpopulation is the subtype given by connected. Each class receives equal mass.",
+        "evidence": {
+          "audit_sha256": "2c84580db6a10d75f891d39bf9842807015353deb92911d2eb9cac7c1e288141",
+          "owner_pull_request": 1,
+          "proposal_sha256": "901fb6d314ebddfcf7b52abedcaf68ad42fe4b066c6eb7ad45015affb79c224f"
+        },
+        "nonvacuity": "C_n and K_n are finite and nonempty for n ≥ 2 (the complete graph lies in both), so Nat.card is their actual cardinality and division by either denominator is valid. ε must be strictly positive independently of n.",
+        "preparer": "site-publication-3e3ce4d82c86e0f1df1e4ebdee413e38bcf4e071",
+        "reviewer": "site-review-VzF2GZTHvUuYrQXdRUSJTWAX8PjMTGfsqFXctD-zbPU",
+        "source_sha256": "af500d75ec195aaed3ac5a2f79037cc5467b91ba793875ec2dad905326fc6171",
+        "target_digest": "8ff09433d605b161cbf832bbf06fed20f8ae754e080f17700caa3e69b73e40d4"
+      },
       "source": {
         "authors": [
           "Pallabi Manna",
@@ -36,7 +60,7 @@
         "revision": "3e3ce4d82c86e0f1df1e4ebdee413e38bcf4e071",
         "sha256": "af500d75ec195aaed3ac5a2f79037cc5467b91ba793875ec2dad905326fc6171"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8ff09433d605b161cbf832bbf06fed20f8ae754e080f17700caa3e69b73e40d4"
     }
   }
