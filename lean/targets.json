@@ -9,5 +9,35 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-010517-C978-AlmostAllCographsLaplacianCospectralMates",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Do almost all connected cographs have a Laplacian-cospectral cograph mate? At each order \\(n\\), count isomorphism classes of connected \\(n\\)-vertex cographs uniformly. The mate must be a different class of the same order in that population.\n\nWrite \\(C_n\\) for all \\(n\\)-vertex cograph classes and \\(K_n\\) for the connected classes. In a population with a specified matrix, call a class exceptional if its characteristic polynomial is shared by no other class in that population. Let \\(B_n\\) be the exceptional classes in \\(C_n\\) for the ordinary Laplacian \\(L\\). Let \\(S_n\\) and \\(T_n\\) be the exceptional classes in \\(K_n\\) for \\(L\\) and the distance Laplacian \\(D^L\\), respectively. The target includes the all-cograph ordinary Laplacian assertion and both connected assertions. For every real \\(\\varepsilon>0\\), is there an integer \\(N\\ge2\\) such that, for every \\(n\\ge N\\),\n\\[\n|B_n|<\\varepsilon |C_n|,\\qquad\n|S_n|<\\varepsilon |K_n|,\\qquad\n|T_n|<\\varepsilon |K_n|?\n\\]\nEquivalently, each proportion of classes with a mate tends to \\(1\\) as \\(n\\to\\infty\\). Corollary 9.2(c) identifies the two connected cospectrality relations at the same order.",
+          "title": "Laplacian-cospectral mates for almost all cographs (Manna–Mandal–Tura, Problem 14.7)",
+          "value": "The limit measures how often the Laplacian spectrum determines a cograph up to isomorphism among cographs of the same order. The connected case also measures the distinguishing power of the distance Laplacian."
+        },
+        "zh": {
+          "statement": "几乎所有连通余图都有拉普拉斯共谱的余图伴侣吗？对每个阶数 \\(n\\)，在连通 \\(n\\) 阶余图的同构类上均匀计数。伴侣必须是该总体中同阶且不同的同构类。\n\n记 \\(C_n\\) 为全体 \\(n\\) 阶余图的同构类，\\(K_n\\) 为其中连通的同构类。在给定总体和矩阵后，若一个类的特征多项式在该总体中没有其他类与之相同，就称它为例外类。记 \\(B_n\\) 为 \\(C_n\\) 中关于普通拉普拉斯 \\(L\\) 的例外类，\\(S_n\\) 和 \\(T_n\\) 分别为 \\(K_n\\) 中关于 \\(L\\) 和距离拉普拉斯 \\(D^L\\) 的例外类。目标涵盖全体余图的普通拉普拉斯断言及连通总体的两个断言。对每个实数 \\(\\varepsilon>0\\)，是否存在整数 \\(N\\ge2\\)，使得对所有 \\(n\\ge N\\) 都有\n\\[\n|B_n|<\\varepsilon |C_n|,\\qquad\n|S_n|<\\varepsilon |K_n|,\\qquad\n|T_n|<\\varepsilon |K_n|?\n\\]\n等价地，当 \\(n\\to\\infty\\) 时，三种计数中有伴侣的同构类比例都趋于 \\(1\\)。推论 9.2(c) 给出同阶连通余图的两种共谱关系等价。",
+          "title": "几乎所有余图是否都有拉普拉斯共谱伴侣（Manna–Mandal–Tura，问题 14.7）",
+          "value": "这一极限刻画拉普拉斯谱在同阶余图中唯一确定同构类的频率。连通情形也刻画距离拉普拉斯谱区分同阶连通余图的能力。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Pallabi Manna",
+          "Santanu Mandal",
+          "Fernando C. Tura"
+        ],
+        "locator": "arXiv:2611.06981v1, Open Problem 14.7, first sentence (p. 23), restated in §9 (p. 18) with Corollary 9.2(c).",
+        "path": "README.md",
+        "prior_credit": "Manna, Mandal and Tura prove the connected fixed-order equivalence in Corollary 9.2(c) and pose the asymptotic question. Wang and Huang supply the hierarchy-avoidance method and study generalized spectra. The trureturing contributors prove all three stated asymptotic bounds in result using a seven-vertex Laplacian-cospectral pair, cotree substitution and hierarchy counting. The second sentence of Problem 14.7 poses a separate spectral classification.",
+        "revision": "3e3ce4d82c86e0f1df1e4ebdee413e38bcf4e071",
+        "sha256": "af500d75ec195aaed3ac5a2f79037cc5467b91ba793875ec2dad905326fc6171"
+      },
+      "state": "preparing",
+      "target_digest": "8ff09433d605b161cbf832bbf06fed20f8ae754e080f17700caa3e69b73e40d4"
+    }
+  }
 }
